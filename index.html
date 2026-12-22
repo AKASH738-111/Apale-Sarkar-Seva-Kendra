@@ -1,91 +1,489 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Organic Farming | Akash Organic</title>
+<title>आपले सरकार | ग्राहक सेवा केंद्र</title>
+<meta name="description" content="पलासखेडा येथील आपले सरकार ग्राहक सेवा केंद्र. शासकीय दाखले, शेतकरी योजना आणि डिजिटल सेवा.">
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-body{margin:0;font-family:Arial;background:#f4f8f2;color:#2d3a2d;}
-header{background:#2f7d32;color:white;padding:20px;text-align:center;font-size:28px;font-weight:bold;}
-.hero{background:url('https://picsum.photos/1600/700?image=1043') center/cover;padding:120px 20px;text-align:center;color:white;}
-.hero h1{font-size:48px;margin:0;}
-.section{padding:60px 10%;}
-.section h2{text-align:center;margin-bottom:40px;color:#2f7d32;}
+:root{
+ --blue:#123b78;
+ --purple:#713bd1;
+ --orange:#ff9d24;
+ --green:#08a875;
+ --pink:#e84b91;
+ --dark:#17243b;
+ --light:#f5f7ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',sans-serif;color:var(--dark);background:#fff}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.container{width:92%;max-width:1200px;margin:auto}
 
-.product{
-display:flex;
-gap:40px;
-background:white;
-padding:30px;
-border-radius:15px;
-box-shadow:0 6px 18px rgba(0,0,0,0.1);
-margin-bottom:40px;
-flex-wrap:wrap;
+/* Top */
+.top{
+ background:linear-gradient(90deg,#102c65,#572ca7);
+ color:#fff;padding:9px 0;font-size:13px
+}
+.top .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Navigation */
+header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 4px 20px #1a286015}
+.nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-logo{
+ width:54px;height:54px;border-radius:17px;
+ display:grid;place-items:center;font-size:29px;color:white;
+ background:linear-gradient(135deg,#ff9d24,#f15c38);
+ box-shadow:0 7px 16px #f28b2445
+}
+.brand h2{font-size:20px;color:#173a75;line-height:1.2}
+.brand small{font-size:12px;color:#75829a}
+nav{display:flex;align-items:center;gap:22px}
+nav a{font-weight:600;font-size:14px}
+nav a:hover{color:var(--purple)}
+.menu{display:none;border:0;background:none;font-size:28px;color:var(--blue)}
+.contact-btn{
+ background:linear-gradient(100deg,#ff9d24,#ff6b3c);
+ padding:12px 20px;border-radius:30px;color:#fff;font-weight:700;
+ box-shadow:0 5px 15px #ff8a303d
 }
 
-.product img{
-width:240px;
-height:240px;
-object-fit:cover;
-border-radius:12px;
+/* Hero */
+.hero{
+ position:relative;overflow:hidden;
+ background:linear-gradient(120deg,#102d68 0%,#5233a4 53%,#a53d9c 100%);
+ color:white;padding:85px 0 100px
 }
+.hero:before,.hero:after{
+ content:"";position:absolute;border-radius:50%;
+ background:#ffffff0d;pointer-events:none
+}
+.hero:before{width:420px;height:420px;right:-100px;top:-170px}
+.hero:after{width:300px;height:300px;right:180px;bottom:-220px}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:35px;position:relative;z-index:2}
+.pill{
+ display:inline-block;padding:8px 17px;border:1px solid #ffffff45;
+ border-radius:30px;background:#ffffff16;color:#ffdc9b;
+ font-size:14px;margin-bottom:20px
+}
+.hero h1{font-size:clamp(37px,5.5vw,66px);line-height:1.2;font-weight:800}
+.hero h1 span{color:#ffd16d;text-shadow:0 3px 15px #ffb72b44}
+.hero p{font-size:18px;color:#e4eaff;margin-top:19px;max-width:620px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+.btn{
+ display:inline-block;padding:13px 23px;border-radius:12px;
+ font-weight:700;transition:.25s;border:0;cursor:pointer
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 22px #0002}
+.btn-yellow{background:linear-gradient(100deg,#ffd35d,#ff9229);color:#39264d}
+.btn-white{background:white;color:#3c3294}
+.hero-card{
+ background:#ffffff17;border:1px solid #ffffff40;
+ border-radius:25px;padding:27px;backdrop-filter:blur(12px);
+ box-shadow:0 20px 50px #1112
+}
+.hero-card .symbol{font-size:66px;text-align:center}
+.hero-card h3{text-align:center;font-size:24px;margin:10px 0}
+.hero-card p{text-align:center;font-size:14px;color:#e8eaff}
+.hero-card .line{height:1px;background:#ffffff35;margin:20px 0}
+.hero-card strong{color:#ffdc8c}
 
-.product-details{flex:1;min-width:260px;}
-.product-details h3{margin-top:0;color:#2f7d32;}
-footer{background:#1b5e20;color:white;text-align:center;padding:20px;}
+/* Stats */
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+ margin-top:-38px;position:relative;z-index:5
+}
+.stat{
+ background:#fff;border-radius:17px;padding:22px 12px;text-align:center;
+ box-shadow:0 10px 35px #263a6515;border:1px solid #edf0fb
+}
+.stat .emoji{font-size:27px}
+.stat h3{font-size:18px;color:#253c7b}
+.stat p{font-size:12px;color:#8290a4}
+
+/* General */
+section{padding:80px 0}
+.heading{text-align:center;margin-bottom:38px}
+.heading span{font-family:Poppins,sans-serif;font-size:12px;letter-spacing:2px;color:#8a4bca;font-weight:700}
+.heading h2{font-size:36px;color:#1b3269;margin:5px 0}
+.heading p{color:#8290a2}
+.services{background:linear-gradient(180deg,#f8f8ff,#fff)}
+.search{
+ max-width:600px;margin:0 auto 32px;position:relative
+}
+.search input{
+ width:100%;padding:16px 22px;border:2px solid #e8e5fa;
+ border-radius:40px;outline:none;font-size:15px;
+ box-shadow:0 8px 25px #3d2b8110
+}
+.search input:focus{border-color:#8a4bca}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}
+.card{
+ padding:25px;background:#fff;border:1px solid #eeeafa;
+ border-radius:20px;position:relative;overflow:hidden;
+ transition:.3s;box-shadow:0 6px 22px #263a6508
+}
+.card:before{
+ content:"";position:absolute;left:0;top:0;width:100%;height:4px;
+ background:var(--accent,#7848d8)
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 17px 40px #263a651c}
+.icon{
+ width:60px;height:60px;display:grid;place-items:center;
+ border-radius:18px;font-size:29px;background:var(--soft,#eeeaff);
+ margin-bottom:17px
+}
+.card h3{font-size:20px;color:#26376c;margin-bottom:7px}
+.card p{font-size:14px;color:#77849a;min-height:50px}
+.card a{display:inline-block;color:var(--accent,#7848d8);font-weight:700;margin-top:15px}
+.card:nth-child(6n+1){--accent:#7144cf;--soft:#f0eaff}
+.card:nth-child(6n+2){--accent:#ec8b20;--soft:#fff2dc}
+.card:nth-child(6n+3){--accent:#0a9a78;--soft:#e0f8ef}
+.card:nth-child(6n+4){--accent:#e44b91;--soft:#ffeaf3}
+.card:nth-child(6n+5){--accent:#277ed1;--soft:#e6f3ff}
+.card:nth-child(6n){--accent:#d36a31;--soft:#fff0e5}
+.empty{display:none;text-align:center;padding:25px;color:#777}
+
+/* About */
+.about{background:linear-gradient(130deg,#f1f3ff,#fff5f1)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px}
+.about-art{
+ min-height:360px;border-radius:28px;padding:35px;
+ background:linear-gradient(135deg,#15447e,#7144cf,#c54d91);
+ color:white;display:flex;flex-direction:column;justify-content:center;
+ box-shadow:0 20px 50px #5233a430
+}
+.about-art .big{font-size:85px}
+.about-art h3{font-size:31px;margin:10px 0}
+.about-art p{color:#f0eaff}
+.about-copy h2{font-size:35px;color:#173a75;margin:8px 0}
+.about-copy p{color:#68768c}
+.points{list-style:none;margin:20px 0}
+.points li{padding:8px 0;color:#34435d}
+.points li:before{content:"✦";color:#ef8d28;margin-right:12px;font-size:18px}
+
+/* Process */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.process{
+ border:1px solid #e9eafa;border-radius:17px;padding:23px;text-align:center;
+ background:white;box-shadow:0 7px 20px #263a6507
+}
+.number{
+ width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+ margin:0 auto 14px;background:linear-gradient(135deg,#713bd1,#2686d7);
+ color:white;font-size:22px;font-weight:800
+}
+.process h3{color:#253b73}
+.process p{font-size:13px;color:#8590a3;margin-top:6px}
+
+/* Docs */
+.docs{background:#f7f8ff}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.doc{
+ background:white;border-radius:15px;padding:20px;
+ border-left:5px solid #8051d4;box-shadow:0 5px 20px #263a6508
+}
+.doc h3{color:#273c76;font-size:18px}
+.doc p{font-size:14px;color:#77849a;margin-top:6px}
+
+/* Contact */
+.contact-section{background:linear-gradient(130deg,#102e67,#6235a3);color:white}
+.contact-section .heading h2{color:white}
+.contact-section .heading p{color:#e4dcff}
+.contact-section .heading span{color:#ffce73}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:23px}
+.contact-box{
+ padding:28px;background:#ffffff14;border:1px solid #ffffff35;
+ border-radius:22px;backdrop-filter:blur(10px)
+}
+.contact-box h3{font-size:25px;margin-bottom:18px;color:#ffdb8b}
+.contact-row{display:flex;gap:13px;margin:18px 0}
+.contact-row .ico{font-size:24px}
+.contact-row strong{display:block}
+.contact-row small{color:#e1e4ff;font-size:14px}
+.contact-box .btn{margin-top:12px}
+.faq{max-width:850px;margin:auto}
+details{border:1px solid #e7e9f2;border-radius:13px;padding:17px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;color:#283d75}
+details p{color:#77849a;font-size:14px;padding-top:12px}
+
+/* Footer */
+footer{background:#101b36;color:white;padding:45px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3{margin-bottom:13px;color:#ffca72}
+footer p,footer a{font-size:14px;color:#c5cee2}
+footer a{display:block;margin:8px 0}
+.copy{border-top:1px solid #ffffff25;margin-top:30px;padding-top:18px;text-align:center;color:#aebbd2;font-size:12px}
+.whatsapp{
+ position:fixed;bottom:22px;right:20px;z-index:120;
+ width:61px;height:61px;border-radius:50%;display:grid;place-items:center;
+ background:#16bd70;color:white;font-size:30px;
+ box-shadow:0 7px 22px #16bd7055;animation:pulse 2s infinite
+}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #16bd7022,0 7px 22px #16bd7055}}
+@media(max-width:850px){
+ .hero-grid{grid-template-columns:1fr}
+ .hero-card{max-width:450px}
+ nav{
+ display:none;position:absolute;top:80px;left:0;right:0;
+ padding:20px 5%;background:white;box-shadow:0 10px 20px #0001;
+ flex-direction:column;align-items:flex-start
+ }
+ nav.show{display:flex}
+ .menu{display:block}
+ .nav-contact{display:none}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+ .top .container{justify-content:center;text-align:center}
+ .hero{padding:60px 0 75px}
+ .hero h1{font-size:39px}
+ .hero p{font-size:16px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .cards,.doc-grid{grid-template-columns:1fr}
+ .heading h2{font-size:29px}
+ section{padding:58px 0}
+ .footer-grid{grid-template-columns:1fr}
+ .about-art{min-height:290px}
+}
 </style>
 </head>
 
 <body>
+<div class="top">
+ <div class="container">
+  <span>📍 पलासखेडा | ता. सोयगाव | जि. छत्रपती संभाजीनगर</span>
+  <span>☎ 7387347679 | आपले स्वागत आहे!</span>
+ </div>
+</div>
 
-<header>🌿 Organic Farming | Akash Organic</header>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#home">
+   <div class="brand-logo">🏛️</div>
+   <div><h2>आपले सरकार</h2><small>ग्राहक सेवा केंद्र</small></div>
+  </a>
+  <nav id="nav">
+   <a href="#home">मुख्यपृष्ठ</a>
+   <a href="#services">आमच्या सेवा</a>
+   <a href="#about">आमच्याबद्दल</a>
+   <a href="#docs">कागदपत्रे</a>
+   <a href="#contact">संपर्क</a>
+  </nav>
+  <a class="contact-btn" href="tel:+917387347679">☎ संपर्क करा</a>
+  <button class="menu" onclick="document.getElementById('nav').classList.toggle('show')">☰</button>
+ </div>
+</header>
 
-<section class="hero">
-<h1>Natural Farming Solutions</h1>
-<p>Boost yield with 100% organic products</p>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <span class="pill">✨ आपल्या गावातील डिजिटल सेवा केंद्र</span>
+   <h1>आपली सेवा,<br><span>आपला विश्वास!</span></h1>
+   <p>सर्व प्रकारच्या शासकीय सेवा, ऑनलाइन अर्ज, शेतकरी योजना, दाखले आणि डिजिटल सुविधा आता आपल्या गावातच!</p>
+   <div class="hero-actions">
+    <a href="#services" class="btn btn-yellow">आमच्या सेवा पहा →</a>
+    <a href="https://wa.me/917387347679" class="btn btn-white">WhatsApp करा</a>
+   </div>
+  </div>
+  <div class="hero-card">
+   <div class="symbol">🏢</div>
+   <h3>आपले सरकार<br>ग्राहक सेवा केंद्र</h3>
+   <p>कमी वेळ • योग्य मार्गदर्शन • पारदर्शक सेवा</p>
+   <div class="line"></div>
+   <p>आपल्या प्रत्येक डिजिटल कामासाठी <strong>एकच विश्वासाचे ठिकाण!</strong></p>
+  </div>
+ </div>
 </section>
 
-<section class="section">
-<h2>🌱 Our Organic Products</h2>
-
-<!-- TONIC -->
-<div class="product">
-<img src="https://picsum.photos/300/300?random=1">
-<div class="product-details">
-<h3>Akash Organic Tonic</h3>
-<p>Powerful plant growth booster for all crops.</p>
-<p><b>Crops:</b> Garlic, Wheat, Vegetables, Fruits</p>
-<p><b>Dosage:</b> 20 ml / liter spray</p>
-<p><b>Results:</b> Fast growth, thick leaves, more yield</p>
-</div>
+<div class="container stats">
+ <div class="stat"><div class="emoji">🏛️</div><h3>शासकीय सेवा</h3><p>अर्ज व मार्गदर्शन</p></div>
+ <div class="stat"><div class="emoji">🌾</div><h3>शेतकरी सेवा</h3><p>कृषी योजना सहाय्य</p></div>
+ <div class="stat"><div class="emoji">💻</div><h3>डिजिटल सेवा</h3><p>ऑनलाइन सुविधा</p></div>
+ <div class="stat"><div class="emoji">🤝</div><h3>ग्राहक विश्वास</h3><p>पारदर्शक व्यवहार</p></div>
 </div>
 
-<!-- INSECTICIDE -->
-<div class="product">
-<img src="https://picsum.photos/300/300?random=2">
-<div class="product-details">
-<h3>Organic Insecticide</h3>
-<p><b>Controls:</b> Aphids, Whitefly, Thrips</p>
-<p><b>Dosage:</b> 25 ml / liter</p>
-<p><b>Result:</b> Stops pests safely</p>
-</div>
-</div>
-
-<!-- FUNGICIDE -->
-<div class="product">
-<img src="https://picsum.photos/300/300?random=3">
-<div class="product-details">
-<h3>Organic Fungicide</h3>
-<p><b>Controls:</b> Leaf spot, mildew, root rot</p>
-<p><b>Dosage:</b> 30 ml / liter</p>
-<p><b>Result:</b> Healthy disease-free crop</p>
-</div>
-</div>
-
+<section class="services" id="services">
+ <div class="container">
+  <div class="heading">
+   <span>OUR SERVICES</span>
+   <h2>आमच्या सर्व सेवा</h2>
+   <p>तुमची आवश्यक सेवा शोधा आणि अधिक माहितीसाठी संपर्क करा.</p>
+  </div>
+  <div class="search">
+   <input id="search" type="search" placeholder="🔍 सेवा शोधा... उदा. PAN, शेतकरी, दाखला" oninput="filterServices()">
+  </div>
+  <div class="cards" id="cards">
+   <div class="card" data-key="pan पॅन कार्ड voter मतदार ओळखपत्र">
+    <div class="icon">🪪</div><h3>ओळखपत्र सेवा</h3>
+    <p>PAN कार्ड, मतदार ओळखपत्र आणि उपलब्ध अधिकृत ओळखपत्र सेवा.</p>
+    <a href="#contact">माहिती मिळवा →</a>
+   </div>
+   <div class="card" data-key="income उत्पन्न रहिवासी जात ews दाखला">
+    <div class="icon">📑</div><h3>शासकीय दाखले</h3>
+    <p>उत्पन्न, रहिवासी, जात, EWS व इतर प्रमाणपत्रांसाठी अर्ज सहाय्य.</p>
+    <a href="#contact">माहिती मिळवा →</a>
+   </div>
+   <div class="card" data-key="farmer शेतकरी सातबारा 7/12 8a फेरफार farmer id">
+    <div class="icon">🌾</div><h3>शेतकरी सेवा</h3>
+    <p>Farmer ID, सातबारा, नमुना 8A, फेरफार व कृषी योजना.</p>
+    <a href="#contact">माहिती मिळवा →</a>
+   </div>
+   <div class="card" data-key="pm kisan आयुष्मान ladki bahin योजना">
+    <div class="icon">🏛️</div><h3>शासकीय योजना</h3>
+    <p>PM किसान, आयुष्मान भारत, लाडकी बहीण व इतर योजनांसाठी सहाय्य.</p>
+    <a href="#contact">माहिती मिळवा →</a>
+   </div>
+   <div class="card" data-key="aeps bank banking पैसे withdrawal">
+    <div class="icon">🏦</div><h3>बँकिंग सेवा</h3>
+    <p>अधिकृत उपलब्धतेनुसार AEPS आणि बँकिंग व्यवहारांसाठी सहाय्य.</p>
+    <a href="#contact">माहिती मिळवा →</a>
+   </div>
+   <div class="card" data-key="police army mpsc upsc भरती">
+    <div class="icon">🎓</div><h3>भरती व परीक्षा फॉर्म</h3>
+    <p>पोलीस भरती, आर्मी, MPSC, UPSC आणि शिष्यवृत्ती अर्ज.</p>
+    <a href="#contact">माहिती मिळवा →</a>
+   </div>
+   <div class="card" data-key="xerox print scan झेरॉक्स">
+    <div class="icon">🖨️</div><h3>प्रिंट व झेरॉक्स</h3>
+    <p>कलर प्रिंट, झेरॉक्स, स्कॅनिंग व कागदपत्रांच्या प्रती.</p>
+    <a href="#contact">माहिती मिळवा →</a>
+   </div>
+   <div class="card" data-key="photo pvc passport फोटो">
+    <div class="icon">📸</div><h3>फोटो व कार्ड प्रिंटिंग</h3>
+    <p>पासपोर्ट फोटो, फोटो एडिटिंग व उपलब्ध PVC कार्ड प्रिंटिंग.</p>
+    <a href="#contact">माहिती मिळवा →</a>
+   </div>
+   <div class="card" data-key="birth death जन्म मृत्यू प्रमाणपत्र">
+    <div class="icon">📃</div><h3>जन्म-मृत्यू नोंदणी सहाय्य</h3>
+    <p>जन्म व मृत्यू प्रमाणपत्र प्रक्रियेसाठी अर्ज आणि मार्गदर्शन.</p>
+    <a href="#contact">माहिती मिळवा →</a>
+   </div>
+  </div>
+  <div id="empty" class="empty">ही सेवा सापडली नाही. कृपया WhatsApp वर संपर्क करा.</div>
+ </div>
 </section>
 
-<footer>© 2026 Akash Organic Farming</footer>
+<section id="about">
+ <div class="container about-grid">
+  <div class="about-art">
+   <div class="big">🤝</div>
+   <h3>विश्वासाची सेवा,<br>आपल्या गावासाठी!</h3>
+   <p>ग्रामीण नागरिकांसाठी डिजिटल सुविधा आणि योग्य मार्गदर्शन.</p>
+  </div>
+  <div class="about-copy">
+   <span style="color:#8a4bca;font-weight:700">ABOUT OUR CENTER</span>
+   <h2>आमच्याबद्दल</h2>
+   <p>आपले सरकार ग्राहक सेवा केंद्र, पलासखेडा हे नागरिकांना विविध डिजिटल सेवा, शासकीय अर्ज आणि कागदपत्रांच्या प्रक्रियेत सहाय्य करण्यासाठी कार्यरत आहे.</p>
+   <ul class="points">
+    <li>प्रत्येक ग्राहकाला योग्य मार्गदर्शन</li>
+    <li>सेवेपूर्वी शुल्काची स्पष्ट माहिती</li>
+    <li>अर्ज प्रक्रियेत आवश्यक मदत</li>
+    <li>ग्राहकांच्या कागदपत्रांची गोपनीयता</li>
+   </ul>
+   <a href="#contact" class="btn btn-yellow">आमच्याशी संपर्क करा</a>
+  </div>
+ </div>
+</section>
 
+<section>
+ <div class="container">
+  <div class="heading"><span>HOW IT WORKS</span><h2>सेवा मिळवण्याची सोपी पद्धत</h2><p>फक्त चार सोप्या पायऱ्या!</p></div>
+  <div class="process-grid">
+   <div class="process"><div class="number">01</div><h3>सेवा निवडा</h3><p>आपल्याला आवश्यक सेवा निवडा.</p></div>
+   <div class="process"><div class="number">02</div><h3>संपर्क करा</h3><p>कागदपत्रांची माहिती घ्या.</p></div>
+   <div class="process"><div class="number">03</div><h3>अर्ज करा</h3><p>संमतीनंतर अर्ज प्रक्रिया करा.</p></div>
+   <div class="process"><div class="number">04</div><h3>स्थिती तपासा</h3><p>अर्जाची स्थिती जाणून घ्या.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="docs" id="docs">
+ <div class="container">
+  <div class="heading"><span>DOCUMENTS</span><h2>आवश्यक कागदपत्रे</h2><p>सेवेनुसार कागदपत्रांमध्ये बदल होऊ शकतो.</p></div>
+  <div class="doc-grid">
+   <div class="doc"><h3>🪪 ओळखपत्र सेवा</h3><p>आवश्यकतेनुसार ओळखपत्र, फोटो आणि मोबाईल क्रमांक.</p></div>
+   <div class="doc"><h3>📑 शासकीय दाखले</h3><p>आधार, पत्ता पुरावा, उत्पन्न पुरावा व आवश्यक घोषणापत्र.</p></div>
+   <div class="doc"><h3>🌾 शेतकरी योजना</h3><p>Farmer ID लागू असल्यास, 7/12, 8A, बँक पासबुक व योजनेनुसार कागदपत्रे.</p></div>
+   <div class="doc"><h3>🎓 परीक्षा व शिष्यवृत्ती</h3><p>शैक्षणिक कागदपत्रे, फोटो, स्वाक्षरी आणि संबंधित प्रमाणपत्रे.</p></div>
+  </div>
+  <p style="text-align:center;color:#7a8599;font-size:13px;margin-top:18px">अंतिम कागदपत्र यादी संबंधित अधिकृत पोर्टलच्या नियमानुसार असेल.</p>
+ </div>
+</section>
+
+<section class="contact-section" id="contact">
+ <div class="container">
+  <div class="heading">
+   <span>CONTACT US</span><h2>आजच संपर्क करा!</h2>
+   <p>आपल्या सेवेसाठी आम्ही सदैव तत्पर आहोत.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-box">
+    <h3>📍 केंद्राचा पत्ता</h3>
+    <div class="contact-row"><div class="ico">🏢</div><div><strong>आपले सरकार ग्राहक सेवा केंद्र</strong><small>मंगल कार्यालयाच्या बाजूला, पलासखेडा, ता. सोयगाव, जि. छत्रपती संभाजीनगर – 431118</small></div></div>
+    <div class="contact-row"><div class="ico">👨‍💼</div><div><strong>संचालक</strong><small>आकाश मोहनसिंग राजपूत</small></div></div>
+    <div class="contact-row"><div class="ico">📞</div><div><strong>मोबाईल</strong><small>7387347679</small></div></div>
+   </div>
+   <div class="contact-box">
+    <h3>💬 लगेच संपर्क करा</h3>
+    <p style="color:#e7e5ff">सेवा, कागदपत्रे किंवा अर्जाबद्दल माहिती मिळवण्यासाठी खाली क्लिक करा.</p>
+    <a class="btn btn-yellow" href="https://wa.me/917387347679?text=Namaskar%2C%20mala%20sevechi%20mahiti%20havi%20aahe.">WhatsApp वर संदेश पाठवा</a><br>
+    <a class="btn btn-white" href="tel:+917387347679">आत्ताच फोन करा</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="heading"><span>FAQ</span><h2>सामान्य प्रश्न</h2></div>
+  <div class="faq">
+   <details><summary>अर्ज किती दिवसांत पूर्ण होतो?</summary><p>संबंधित विभागाची पडताळणी व अधिकृत प्रक्रियेवर वेळ अवलंबून असतो.</p></details>
+   <details><summary>प्रत्येक सेवेसाठी वेगवेगळी कागदपत्रे लागतात का?</summary><p>होय. प्रत्येक सेवा आणि योजनेच्या अटी वेगळ्या असतात.</p></details>
+   <details><summary>सेवेचे शुल्क किती आहे?</summary><p>सेवेनुसार शुल्क वेगळे असते. अर्ज करण्यापूर्वी माहिती घ्या.</p></details>
+   <details><summary>अर्जाची स्थिती तपासता येईल का?</summary><p>उपलब्ध अधिकृत पोर्टल आणि अर्ज तपशीलांनुसार स्थिती तपासण्यास मदत केली जाईल.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div><h3>🏛️ आपले सरकार ग्राहक सेवा केंद्र</h3><p>आपल्या गावातील डिजिटल सेवा, शासकीय अर्ज आणि नागरिकांसाठी ग्राहक सहाय्य.</p></div>
+   <div><h3>Quick Links</h3><a href="#home">मुख्यपृष्ठ</a><a href="#services">आमच्या सेवा</a><a href="#about">आमच्याबद्दल</a></div>
+   <div><h3>संपर्क</h3><a href="tel:+917387347679">7387347679</a><a href="https://wa.me/917387347679">WhatsApp</a><a href="#contact">पलासखेडा</a></div>
+  </div>
+  <div class="copy">© <span id="year"></span> आपले सरकार ग्राहक सेवा केंद्र. सर्व हक्क राखीव.<br>हे स्वतंत्र ग्राहक सहाय्य केंद्राचे संकेतस्थळ आहे, अधिकृत शासकीय संकेतस्थळ नाही. सेवा संबंधित परवानगी व नियमांनुसार उपलब्ध असतील.</div>
+ </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/917387347679" aria-label="WhatsApp">☏</a>
+
+<script>
+function filterServices(){
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ const cards=document.querySelectorAll('.card');
+ let count=0;
+ cards.forEach(c=>{
+  const match=(c.innerText+' '+c.dataset.key).toLowerCase().includes(q);
+  c.style.display=match?'block':'none';
+  if(match)count++;
+ });
+ document.getElementById('empty').style.display=count?'none':'block';
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('#nav a').forEach(a=>{
+ a.addEventListener('click',()=>document.getElementById('nav').classList.remove('show'));
+});
+</script>
 </body>
 </html>
