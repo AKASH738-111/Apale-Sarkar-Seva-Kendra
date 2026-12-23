@@ -255,7 +255,7 @@ async function submitSchemeApplication(e){e.preventDefault();const status=docume
 मोबाईल: '+phone+'
 UTR: '+utr+'
 कृपया आवश्यक कागदपत्रे पाठवण्याची पद्धत कळवा.';const a=document.createElement('a');a.className='app-secondary';a.href='https://wa.me/917387347679?text='+encodeURIComponent(wa);a.target='_blank';a.rel='noopener';a.textContent='WhatsApp वर अर्ज व कागदपत्रे पाठवा';status.appendChild(document.createElement('br'));status.appendChild(a);document.getElementById('schemeApplicationForm').reset();}catch(err){console.error(err);status.textContent='अर्ज नोंदवता आला नाही. पुन्हा प्रयत्न करा किंवा WhatsApp वर संपर्क करा.'}finally{btn.disabled=false;btn.textContent='पेमेंट केल्यानंतर अर्ज नोंदवा'}}
-
+</script>
 <!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
