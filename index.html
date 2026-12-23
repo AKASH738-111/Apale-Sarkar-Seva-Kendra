@@ -291,19 +291,23 @@ async function submitSchemeApplication(e){
   batch.set(appRef,{customerName:name,phone:phone,serviceName:selectedApplication.title,amount:amount,paymentStatus:'Unverified',appointmentDate:new Date().toISOString().slice(0,10),note:note,status:'Pending',trackingCode:trackingCode,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   batch.set(trackRef,{status:'Pending',serviceName:selectedApplication.title,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   await batch.commit();
-  status.textContent='अर्ज यशस्वीरीत्या नोंदवला! तुमचा Tracking Number: '+trackingCode+' — हा नंबर जपून ठेवा.';
+  status.textContent='पेमेंट तपासणीसाठी नोंदले गेले आणि अर्ज यशस्वीरीत्या नोंदवला! तुमची पावती खाली तयार आहे.';
   const wa='नमस्कार, माझा अर्ज नोंदवला आहे.\\nTracking Number: '+trackingCode+'\\nसेवा: '+selectedApplication.title+'\\nनाव: '+name+'\\nमोबाईल: '+phone+'\\nUTR: '+utr+'\\nकृपया कागदपत्रे पाठवण्याची पद्धत कळवा.';
   const link=document.createElement('a');link.className='app-secondary';link.href='https://wa.me/917387347679?text='+encodeURIComponent(wa);link.target='_blank';link.rel='noopener';link.textContent='WhatsApp वर अर्ज व Tracking Number पाठवा';status.appendChild(document.createElement('br'));status.appendChild(link);
   const receiptBtn=document.createElement('button');
   receiptBtn.type='button';receiptBtn.className='app-secondary';
   receiptBtn.style.marginTop='10px';
-  receiptBtn.textContent='अर्जाची पावती पाहा / Print करा';
+  receiptBtn.textContent='पेमेंट पावती Print / PDF करा';
   receiptBtn.addEventListener('click',()=>printApplicationReceipt({
    name:name,phone:phone,service:selectedApplication.title,trackingCode:trackingCode,
    utr:utr,amount:amount,date:new Date().toLocaleDateString('mr-IN'),
    note:extra
   }));
-  status.appendChild(document.createElement('br'));status.appendChild(receiptBtn);
+  const receiptPreview=document.createElement('div');receiptPreview.style.cssText='margin-top:14px;padding:14px;border:2px solid #168451;border-radius:12px;background:#f0fff6;color:#173b2b;line-height:1.8';
+  const receiptTitle=document.createElement('h3');receiptTitle.textContent='पेमेंट पावती तयार झाली';receiptTitle.style.margin='0 0 8px';receiptPreview.appendChild(receiptTitle);
+  const receiptInfo=document.createElement('p');receiptInfo.style.margin='0';receiptInfo.textContent='Tracking No: '+trackingCode+' | सेवा: '+selectedApplication.title+' | जमा रक्कम: ₹'+amount.toLocaleString('en-IN')+' | UTR: '+utr+' | स्थिती: तपासणी बाकी';receiptPreview.appendChild(receiptInfo);
+  const receiptHint=document.createElement('small');receiptHint.textContent='ही UTR नोंदणीची तात्पुरती पावती आहे. केंद्राकडून व्यवहार तपासल्यानंतरच पेमेंट Verified होईल.';receiptPreview.appendChild(receiptHint);
+  status.appendChild(document.createElement('br'));status.appendChild(receiptPreview);status.appendChild(document.createElement('br'));status.appendChild(receiptBtn);
   document.getElementById('schemeApplicationForm').reset();
  }catch(err){console.error(err);status.textContent='अर्ज नोंदवता आला नाही. पुन्हा प्रयत्न करा किंवा WhatsApp वर संपर्क करा.'}
  finally{btn.disabled=false;btn.textContent='पेमेंट केल्यानंतर अर्ज नोंदवा'}
@@ -330,18 +334,20 @@ function printApplicationReceipt(data){
  </style></head><body><main class="receipt">
  <h1>आपले सरकार ग्राहक सेवा केंद्र</h1>
  <p class="sub">पलासखेडा | ता. सोयगाव | जि. छत्रपती संभाजीनगर<br>संपर्क: 7387347679</p>
- <h2 style="text-align:center;font-size:19px">अर्ज नोंदणी पावती</h2>
+ <h2 style="text-align:center;font-size:19px">सेवा शुल्क पेमेंट पावती</h2>
  <div class="tag">Tracking Number: ${safe(data.trackingCode)}</div>
  <table>
  <tr><td>अर्जाची तारीख</td><td>${safe(data.date)}</td></tr>
  <tr><td>ग्राहकाचे नाव</td><td>${safe(data.name)}</td></tr>
  <tr><td>मोबाईल क्रमांक</td><td>${safe(data.phone)}</td></tr>
  <tr><td>सेवा / योजना</td><td>${safe(data.service)}</td></tr>
+ <tr><td>जमा सेवा शुल्क</td><td>₹${safe(Number(data.amount||0).toLocaleString('en-IN'))}</td></tr>
  <tr><td>UTR / Transaction Ref.</td><td>${safe(data.utr)}</td></tr>
+ <tr><td>पेमेंट स्थिती</td><td>तपासणी बाकी (Unverified)</td></tr>
  <tr><td>अतिरिक्त माहिती</td><td>${safe(data.note||'—')}</td></tr>
  <tr><td>अर्जाची स्थिती</td><td>अर्ज प्राप्त (Pending)</td></tr>
  </table>
- <div class="notice"><b>महत्त्वाची सूचना:</b> ही अर्ज नोंदणीची पावती आहे. UTR क्रमांक ग्राहकाने दिलेला आहे; पेमेंटची खात्री केंद्राकडून तपासल्यानंतरच होईल. ही पावती शासकीय मंजुरी किंवा अधिकृत प्रमाणपत्र नाही. अर्जाची अंतिम मंजुरी संबंधित शासकीय विभागाच्या नियमांनुसार होईल.</div>
+ <div class="notice"><b>महत्त्वाची सूचना:</b> ही UTR नोंदणीची तात्पुरती पेमेंट पावती आहे. UTR क्रमांक ग्राहकाने दिलेला आहे; प्रत्यक्ष पेमेंट केंद्राकडून तपासल्यानंतरच Verified होईल. ही पावती शासकीय मंजुरी किंवा अधिकृत प्रमाणपत्र नाही. अर्जाची अंतिम मंजुरी संबंधित शासकीय विभागाच्या नियमांनुसार होईल.</div>
  <p class="foot">कृपया Tracking Number जपून ठेवा आणि अर्जाची स्थिती वेबसाइटवर तपासा.</p>
  </main><div class="actions"><button onclick="window.print()">पावती Print / Save as PDF</button></div></body></html>`);
  receiptWindow.document.close();
@@ -394,3 +400,4 @@ console.log("Firebase Connected Successfully");
 
 </body>
 </html>
+
