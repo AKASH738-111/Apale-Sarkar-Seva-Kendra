@@ -272,10 +272,59 @@ async function submitSchemeApplication(e){
   status.textContent='अर्ज यशस्वीरीत्या नोंदवला! तुमचा Tracking Number: '+trackingCode+' — हा नंबर जपून ठेवा.';
   const wa='नमस्कार, माझा अर्ज नोंदवला आहे.\\nTracking Number: '+trackingCode+'\\nसेवा: '+selectedApplication.title+'\\nनाव: '+name+'\\nमोबाईल: '+phone+'\\nUTR: '+utr+'\\nकृपया कागदपत्रे पाठवण्याची पद्धत कळवा.';
   const link=document.createElement('a');link.className='app-secondary';link.href='https://wa.me/917387347679?text='+encodeURIComponent(wa);link.target='_blank';link.rel='noopener';link.textContent='WhatsApp वर अर्ज व Tracking Number पाठवा';status.appendChild(document.createElement('br'));status.appendChild(link);
+  const receiptBtn=document.createElement('button');
+  receiptBtn.type='button';receiptBtn.className='app-secondary';
+  receiptBtn.style.marginTop='10px';
+  receiptBtn.textContent='अर्जाची पावती पाहा / Print करा';
+  receiptBtn.addEventListener('click',()=>printApplicationReceipt({
+   name:name,phone:phone,service:selectedApplication.title,trackingCode:trackingCode,
+   utr:utr,date:new Date().toLocaleDateString('mr-IN'),
+   note:extra
+  }));
+  status.appendChild(document.createElement('br'));status.appendChild(receiptBtn);
   document.getElementById('schemeApplicationForm').reset();
  }catch(err){console.error(err);status.textContent='अर्ज नोंदवता आला नाही. पुन्हा प्रयत्न करा किंवा WhatsApp वर संपर्क करा.'}
  finally{btn.disabled=false;btn.textContent='पेमेंट केल्यानंतर अर्ज नोंदवा'}
 }
+
+function printApplicationReceipt(data){
+ const safe=value=>String(value??'—').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const receiptWindow=window.open('','_blank','width=760,height=800');
+ if(!receiptWindow){
+  alert('पावती उघडण्यासाठी कृपया browser मध्ये pop-up परवानगी द्या.');
+  return;
+ }
+ receiptWindow.document.write(`<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>अर्जाची पावती - ${safe(data.trackingCode)}</title><style>
+ body{font-family:Arial,'Noto Sans Devanagari',sans-serif;color:#17233b;margin:0;padding:28px;background:#f4f6fb}
+ .receipt{max-width:680px;margin:auto;background:#fff;border:2px solid #18366e;border-radius:12px;padding:26px}
+ h1{font-size:23px;text-align:center;color:#18366e;margin:0 0 6px}
+ .sub{text-align:center;margin:0 0 18px;color:#445}
+ .tag{background:#eef5ff;border:1px solid #b8cbed;padding:12px;text-align:center;border-radius:8px;font-size:20px;font-weight:bold;letter-spacing:1px}
+ table{width:100%;border-collapse:collapse;margin-top:18px}td{padding:11px 8px;border-bottom:1px solid #dce2ed;vertical-align:top}td:first-child{width:36%;font-weight:bold;color:#344}
+ .notice{margin-top:18px;padding:12px;background:#fff8e8;border:1px solid #ecd49a;border-radius:8px;font-size:13px;line-height:1.6}
+ .foot{text-align:center;margin-top:20px;font-size:13px;color:#445}
+ .actions{text-align:center;margin:20px}.actions button{padding:10px 22px;border:0;border-radius:7px;background:#18366e;color:#fff;font-size:15px;cursor:pointer}
+ @media print{body{background:#fff;padding:0}.receipt{border:1px solid #333;border-radius:0}.actions{display:none}}
+ </style></head><body><main class="receipt">
+ <h1>आपले सरकार ग्राहक सेवा केंद्र</h1>
+ <p class="sub">पलासखेडा | ता. सोयगाव | जि. छत्रपती संभाजीनगर<br>संपर्क: 7387347679</p>
+ <h2 style="text-align:center;font-size:19px">अर्ज नोंदणी पावती</h2>
+ <div class="tag">Tracking Number: ${safe(data.trackingCode)}</div>
+ <table>
+ <tr><td>अर्जाची तारीख</td><td>${safe(data.date)}</td></tr>
+ <tr><td>ग्राहकाचे नाव</td><td>${safe(data.name)}</td></tr>
+ <tr><td>मोबाईल क्रमांक</td><td>${safe(data.phone)}</td></tr>
+ <tr><td>सेवा / योजना</td><td>${safe(data.service)}</td></tr>
+ <tr><td>UTR / Transaction Ref.</td><td>${safe(data.utr)}</td></tr>
+ <tr><td>अतिरिक्त माहिती</td><td>${safe(data.note||'—')}</td></tr>
+ <tr><td>अर्जाची स्थिती</td><td>अर्ज प्राप्त (Pending)</td></tr>
+ </table>
+ <div class="notice"><b>महत्त्वाची सूचना:</b> ही अर्ज नोंदणीची पावती आहे. UTR क्रमांक ग्राहकाने दिलेला आहे; पेमेंटची खात्री केंद्राकडून तपासल्यानंतरच होईल. ही पावती शासकीय मंजुरी किंवा अधिकृत प्रमाणपत्र नाही. अर्जाची अंतिम मंजुरी संबंधित शासकीय विभागाच्या नियमांनुसार होईल.</div>
+ <p class="foot">कृपया Tracking Number जपून ठेवा आणि अर्जाची स्थिती वेबसाइटवर तपासा.</p>
+ </main><div class="actions"><button onclick="window.print()">पावती Print / Save as PDF</button></div></body></html>`);
+ receiptWindow.document.close();
+}
+
 document.getElementById('trackForm')?.addEventListener('submit',async e=>{
  e.preventDefault();const out=document.getElementById('trackingResult'),code=document.getElementById('trackingCode').value.trim().toUpperCase();
  if(!/^AS-[A-F0-9]{8}$/.test(code)){out.textContent='योग्य Tracking Number भरा.';return}
