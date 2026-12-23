@@ -111,9 +111,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeServiceDocs()})
 function filterServices(){const q=(document.getElementById('serviceSearch').value||'').trim().toLocaleLowerCase('mr');let shown=0;document.querySelectorAll('.service-click').forEach(card=>{const match=card.innerText.toLocaleLowerCase('mr').includes(q);card.style.display=match?'':'none';if(match)shown++});document.getElementById('noServiceResults').style.display=shown?'none':'block'}
 function sendAppointment(e){e.preventDefault();const name=document.getElementById('bookName').value.trim();const phone=document.getElementById('bookPhone').value.trim();const service=document.getElementById('bookService').value;const date=document.getElementById('bookDate').value;const note=document.getElementById('bookNote').value.trim();const msg='नमस्कार, मला ग्राहक सेवा केंद्रात भेटीची विनंती करायची आहे.\nनाव: '+name+'\nमोबाईल: '+phone+'\nसेवा: '+service+'\nभेटीची तारीख: '+date+'\nमाहिती: '+note;window.open('https://wa.me/917387347679?text='+encodeURIComponent(msg),'_blank','noopener');}
 
+
+</script>
+
 <!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
 const firebaseConfig = {
@@ -126,10 +129,15 @@ const firebaseConfig = {
   measurementId: "G-4C9XNH0444"
 };
 
-firebase.initializeApp(firebaseConfig);
-window.db = firebase.firestore();
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
 
+window.db = firebase.firestore();
 console.log("Firebase Connected Successfully");
 </script>
+
+</body>
+</html>
 
 </body></html>
