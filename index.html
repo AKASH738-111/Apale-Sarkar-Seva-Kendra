@@ -53,7 +53,7 @@
 </style>
 <style id="upi-payment-styles">.fee-line{font-size:18px;color:#203d7b;margin:12px 0}.fee-line strong{font-size:25px;color:#0a966b}.payment-disclaimer{font-size:12px!important;color:#6c7485!important}.qr-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #e1e6f2;border-radius:12px;padding:12px;margin:12px 0}.qr-wrap img{width:190px;height:190px;object-fit:contain;background:#fff;border:1px solid #eee;border-radius:8px}.qr-wrap p{font-weight:800;color:#0a966b}@media(max-width:480px){.qr-wrap{justify-content:center;text-align:center}.qr-wrap img{width:175px;height:175px}}</style>
 </head><body>
-<div class="top">📍 पलासखेडा | ता. सोयगाव | जि. छत्रपती संभाजीनगर　☎ 7387347679</div><header><div class="wrap nav"><a class="logo" href="#home">🏛️ आपले सरकार <small>ग्राहक सेवा केंद्र</small></a><nav><a href="#home">मुख्यपृष्ठ</a><a href="#services">सेवा</a><a href="#online-tools">स्मार्ट सुविधा</a><a href="#scheme-portal">योजना व अर्ज</a><a href="#gallery">सेवांची झलक</a><a href="#director">संचालक</a><a href="#about">आमच्याबद्दल</a><a href="#contact">संपर्क</a><a href="#" onclick="openCustomerAccount();return false;" style="color:#7843d1;font-weight:800">👤 ग्राहक लॉगिन</a></nav></div></header>
+<div class="top">📍 पलासखेडा | ता. सोयगाव | जि. छत्रपती संभाजीनगर　☎ 7387347679</div><header><div class="wrap nav"><a class="logo" href="#home">🏛️ आपले सरकार <small>ग्राहक सेवा केंद्र</small></a><nav><a href="#home">मुख्यपृष्ठ</a><a href="#services">सेवा</a><a href="#online-tools">स्मार्ट सुविधा</a><a href="#scheme-portal">योजना व अर्ज</a><a href="#gallery">सेवांची झलक</a><a href="#director">संचालक</a><a href="#about">आमच्याबद्दल</a><a href="#contact">संपर्क</a></nav></div></header>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><span class="pill">✨ आपल्या गावातील डिजिटल सेवा केंद्र</span><h1>सरकारी सेवा आता<br><span>आपल्या गावात!</span></h1><p>शासकीय दाखले, शेतकरी योजना, ऑनलाइन अर्ज, बँकिंग सहाय्य आणि डिजिटल सुविधा — सर्व एकाच ठिकाणी!</p><a class="btn gold" href="#services">आमच्या सेवा पहा →</a><a class="btn white" href="https://wa.me/917387347679">WhatsApp संपर्क</a></div><div class="hero-box"><b>🏢</b><h2>आपले सरकार<br>ग्राहक सेवा केंद्र</h2><p>कमी वेळ • योग्य मार्गदर्शन • विश्वासार्ह सेवा</p></div></div></section>
 <div class="wrap stats"><div class="stat"><span>🏛️</span><strong>शासकीय सेवा</strong>अर्ज व मार्गदर्शन</div><div class="stat"><span>🌾</span><strong>शेतकरी सेवा</strong>कृषी योजना सहाय्य</div><div class="stat"><span>💻</span><strong>डिजिटल सेवा</strong>ऑनलाइन सुविधा</div><div class="stat"><span>🤝</span><strong>ग्राहक विश्वास</strong>पारदर्शक व्यवहार</div></div>
 <section class="services" id="services"><div class="wrap"><div class="heading"><small>OUR SERVICES</small><h2>आमच्या सर्व सेवा</h2><p>आपली आवश्यक सेवा निवडा आणि माहिती मिळवा.</p></div><div class="service-search"><input id="serviceSearch" type="search" placeholder="🔎 सेवा शोधा... उदा. PAN, Farmer ID, उत्पन्न दाखला" aria-label="सेवा शोधा" oninput="filterServices()"><div class="no-results" id="noServiceResults">माफ करा, ही सेवा सापडली नाही. WhatsApp वर चौकशी करा.</div></div><div class="cards">
@@ -63,6 +63,7 @@
  <div class="wrap">
   <div class="heading"><small>ONLINE APPLICATION PORTAL</small><h2>महत्त्वाच्या सरकारी योजना व सेवा</h2><p>योजना किंवा सेवा निवडा, आवश्यक कागदपत्रे पाहा आणि अर्जाची विनंती नोंदवा.</p></div>
   <div class="portal-notice">सूचना: ही ग्राहक सहाय्य सुविधा आहे. पात्रता, अर्ज सुरू/बंद स्थिती, कागदपत्रे व अंतिम मंजुरी संबंधित शासकीय विभाग ठरवतो. खालील यादी प्राथमिक मार्गदर्शनासाठी आहे.</div>
+  <div class="live-scheme-alerts" id="liveSchemeAlerts"><h3 class="portal-subtitle">🔔 नवीन सरकारी योजना अलर्ट</h3><p class="scheme-alert-loading">नवीन योजना अपडेट तपासत आहोत…</p></div>
   <h3 class="portal-subtitle">🌾 प्रमुख सरकारी योजना</h3>
   <div class="portal-grid">
    <article class="portal-card"><span>🌾</span><h3>PM किसान सम्मान निधि</h3><p>शेतकरी आर्थिक सहाय्य योजना</p><button onclick="openApplication('pmkisan')">अर्ज नोंदवा →</button></article>
@@ -95,34 +96,10 @@
 </section>
 <style>
 .scheme-portal{background:#f7f8ff;padding:68px 0}.portal-subtitle{color:#203d7b;margin:28px 0 15px;font-size:23px}.portal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.portal-card{background:#fff;border:1px solid #e7eafa;border-top:4px solid #7843d1;border-radius:15px;padding:18px;box-shadow:0 5px 18px #243a6509}.portal-card>span{font-size:30px}.portal-card h3{font-size:18px;color:#293f7a;margin:8px 0 4px}.portal-card p{font-size:13px;color:#7e899d;min-height:38px}.portal-card button{border:0;border-radius:9px;background:linear-gradient(100deg,#173d80,#7843d1);color:#fff;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}.portal-notice{background:#fff5e7;border-left:4px solid #f0a13a;padding:13px 16px;border-radius:9px;color:#72542e;line-height:1.6;font-size:14px}.application-modal{position:fixed;inset:0;z-index:1200;background:#08122acc;display:none;align-items:center;justify-content:center;padding:14px}.application-modal.show{display:flex}.application-box{background:#fff;width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:24px;position:relative}.application-box h2{color:#193b78;margin:6px 42px 8px 0}.application-box p{color:#718098;line-height:1.6}.application-box ul{padding-left:22px;line-height:1.8;color:#344767}.application-box input,.application-box textarea{width:100%;padding:12px;border:1px solid #dce2ef;border-radius:9px;font:inherit;margin:6px 0 10px}.application-box label{font-weight:700;color:#344767}.application-box .close-app{position:absolute;right:13px;top:12px;border:0;border-radius:50%;width:36px;height:36px;background:#eeeef8;color:#273e79;font-size:23px;cursor:pointer}.app-step{background:#f5f6ff;border-radius:11px;padding:14px;margin:14px 0}.app-primary{border:0;border-radius:9px;background:#0ba777;color:#fff;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}.app-secondary{display:inline-block;border-radius:9px;background:#eaeefe;color:#263f7a;padding:11px 14px;font-weight:700;margin:5px 5px 5px 0}.upi-id-line{margin:9px 0 4px!important;color:#263f7a!important;font-size:14px!important;word-break:break-all}.upi-id-line strong{color:#0a966b}.upi-copy-btn{border:0;cursor:pointer;font:inherit}.upi-copy-status{font-size:12px!important;color:#0a966b!important;min-height:18px;margin:3px 0!important}.app-status{font-size:14px;margin-top:10px;color:#0b805c}.app-primary:disabled{opacity:.6}@media(max-width:850px){.portal-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.portal-grid{grid-template-columns:1fr}.scheme-portal{padding:50px 0}.application-box{padding:20px 16px}}
+
+.live-scheme-alerts{margin:22px 0 28px}.scheme-alert-loading{color:#718098;background:#fff;border:1px dashed #d8deef;border-radius:12px;padding:14px}.scheme-alert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.scheme-alert-card{background:#fff;border:1px solid #e2e8f5;border-left:4px solid #0b9a70;border-radius:13px;padding:16px;box-shadow:0 5px 18px #243a6509}.scheme-alert-card h4{margin:0 0 7px;color:#203d7b;font-size:17px}.scheme-alert-card p{margin:6px 0;color:#52617a;font-size:13px;line-height:1.55}.scheme-alert-meta{font-size:12px!important;color:#8a5b12!important}.scheme-alert-card a{display:inline-block;margin:8px 8px 0 0;color:#234b9b;font-weight:700;font-size:13px}.scheme-alert-card button{border:0;border-radius:8px;background:linear-gradient(100deg,#173d80,#7843d1);color:#fff;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}@media(max-width:560px){.scheme-alert-grid{grid-template-columns:1fr}}
 .customer-doc-checklist{list-style:none;padding:0;margin:10px 0}.customer-doc-checklist li{padding:7px 0;border-bottom:1px solid #edf0f5}.customer-doc-checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}.customer-doc-checklist input{width:18px;height:18px;accent-color:#0a966b;margin-top:2px;flex:0 0 auto}
 </style>
-<style>
-.customer-account-modal{position:fixed;inset:0;z-index:1300;background:#08122acc;display:none;align-items:center;justify-content:center;padding:14px}.customer-account-modal.show{display:flex}.customer-account-box{background:#fff;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:24px;position:relative}.customer-account-box h2{color:#193b78;margin:4px 42px 10px 0}.customer-account-box input{width:100%;padding:12px;border:1px solid #dce2ef;border-radius:9px;font:inherit;margin:6px 0 12px}.customer-account-box label{font-weight:700;color:#344767}.customer-account-box button{border:0;border-radius:9px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;margin:5px 5px 5px 0}.customer-account-box .primary{background:linear-gradient(100deg,#173d80,#7843d1);color:#fff}.customer-account-box .secondary{background:#eef0ff;color:#263f7a}.customer-account-close{position:absolute;right:13px;top:12px;border:0;border-radius:50%;width:36px;height:36px;background:#eeeef8;color:#273e79;font-size:23px}.customer-account-status{font-size:13px;color:#087443;min-height:22px;margin:8px 0}.customer-app-row{padding:12px;border:1px solid #e7eafa;border-radius:10px;margin:9px 0;background:#f9faff}.customer-app-row strong{color:#243d7b}.customer-app-row small{display:block;color:#718098;margin-top:4px}.customer-app-list{max-height:310px;overflow:auto;margin-top:10px}.customer-account-hidden{display:none!important}
-</style>
-<div class="customer-account-modal" id="customerAccountModal" role="dialog" aria-modal="true" aria-labelledby="customerAccountTitle" onclick="if(event.target===this)closeCustomerAccount()">
- <div class="customer-account-box">
-  <button class="customer-account-close" type="button" onclick="closeCustomerAccount()" aria-label="बंद करा">×</button>
-  <small style="color:#874ac8;font-weight:800;letter-spacing:1px">CUSTOMER PORTAL</small>
-  <h2 id="customerAccountTitle">ग्राहक लॉगिन / नवीन खाते</h2>
-  <div id="customerAuthForms">
-   <label for="customerRegisterName">पूर्ण नाव (नवीन खाते तयार करताना)</label><input id="customerRegisterName" maxlength="80" placeholder="तुमचे पूर्ण नाव">
-   <label for="customerAuthEmail">Email ID</label><input id="customerAuthEmail" type="email" autocomplete="email" placeholder="तुमचा Email ID">
-   <label for="customerAuthPassword">Password</label><input id="customerAuthPassword" type="password" autocomplete="current-password" minlength="6" placeholder="किमान 6 अक्षरे">
-   <button class="primary" type="button" onclick="customerRegister()">नवीन खाते तयार करा</button>
-   <button class="secondary" type="button" onclick="customerLogin()">Login करा</button>
-   <button class="secondary" type="button" onclick="customerResetPassword()">Password विसरलात?</button>
-   <p style="font-size:12px;color:#718098">खाते तयार करण्यासाठी वैध Email ID आवश्यक आहे. Password कोणाशीही शेअर करू नका.</p>
-  </div>
-  <div id="customerSignedInPanel" class="customer-account-hidden">
-   <p id="customerWelcome" style="font-weight:700;color:#087443"></p>
-   <button class="secondary" type="button" onclick="customerLogout()">Logout</button>
-   <h3 style="color:#203d7b;margin-top:14px">📋 माझे अर्ज</h3>
-   <div id="customerApplications" class="customer-app-list"><p>अर्ज लोड होत आहेत…</p></div>
-  </div>
-  <p id="customerAuthStatus" class="customer-account-status" role="status" aria-live="polite"></p>
- </div>
-</div>
 <div class="application-modal" id="applicationModal" role="dialog" aria-modal="true" aria-labelledby="applicationTitle" onclick="if(event.target===this)closeApplication()">
  <div class="application-box">
   <button class="close-app" type="button" onclick="closeApplication()" aria-label="बंद करा">×</button>
@@ -229,18 +206,20 @@ async function sendAppointment(e){
   status.textContent='सध्या अर्ज साठवता येत नाही. कृपया WhatsApp वर संपर्क करा.';
   return;
  }
- if(!window.currentCustomer){status.textContent='भेटीची विनंती नोंदवण्यासाठी आधी Customer Login करा.';openCustomerAccount();return;}
  submitButton.disabled=true;
  submitButton.textContent='अर्ज पाठवत आहे…';
  status.textContent='';
  try{
-  const bytes=new Uint8Array(4);crypto.getRandomValues(bytes);
-  const trackingCode='AS-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
-  const appRef=window.db.collection('applications').doc(),trackRef=window.db.collection('publicTracking').doc(trackingCode),batch=window.db.batch();
-  batch.set(appRef,{customerName:name,phone:phone,serviceName:'भेटीची वेळ: '+service,appointmentDate:date,note:note.slice(0,500),status:'Pending',trackingCode:trackingCode,amount:0,paymentStatus:'Unverified',customerUid:window.currentCustomer.uid,customerEmail:window.currentCustomer.email||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  batch.set(trackRef,{status:'Pending',serviceName:'भेटीची वेळ: '+service,amount:0,paymentStatus:'Unverified',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  await batch.commit();
-  status.textContent='आपली विनंती यशस्वीरीत्या नोंदवली आहे. Tracking Number: '+trackingCode+' | WhatsApp वर संदेश पाठवण्यासाठी खालील लिंक उघडा: ';
+  await window.db.collection('applications').add({
+   customerName:name,
+   phone:phone,
+   serviceName:service,
+   appointmentDate:date,
+   note:note,
+   status:'Pending',
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  status.textContent='आपली विनंती यशस्वीरीत्या नोंदवली आहे. WhatsApp वर संदेश पाठवण्यासाठी खालील लिंक उघडा: ';
   const waMessage='नमस्कार, मी वेबसाइटवर भेटीची विनंती नोंदवली आहे.\\nनाव: '+name+'\\nमोबाईल: '+phone+'\\nसेवा: '+service+'\\nभेटीची तारीख: '+date+'\\nमाहिती: '+note;
   const waLink=document.createElement('a');
   waLink.href='https://wa.me/917387347679?text='+encodeURIComponent(waMessage);
@@ -292,15 +271,15 @@ const DEFAULT_SERVICE_RATES={
 };
 let currentServiceKey='';let liveServiceRates={...DEFAULT_SERVICE_RATES};
 async function loadPublicServiceRates(){try{const snap=await window.db.collection('serviceRates').doc('default').get();if(snap.exists){const data=snap.data()||{};Object.keys(DEFAULT_SERVICE_RATES).forEach(k=>{const v=Number(data[k]);if(Number.isFinite(v)&&v>=0&&v<=100000)liveServiceRates[k]=v;});}}catch(e){console.warn('Using built-in service rates; serviceRates read not available.',e)}}
+async function loadSchemeAlerts(){const root=document.getElementById('liveSchemeAlerts');if(!root||!window.db)return;try{const snap=await window.db.collection('schemeAlerts').where('active','==',true).get();const today=new Date();const localToday=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');const toMillis=v=>{try{return v?.toDate?v.toDate().getTime():new Date(v||0).getTime()}catch{return 0}};const items=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>!x.lastDate||x.lastDate>=localToday).sort((a,b)=>toMillis(b.updatedAt||b.createdAt)-toMillis(a.updatedAt||a.createdAt));root.replaceChildren();const heading=document.createElement('h3');heading.className='portal-subtitle';heading.textContent='🔔 नवीन सरकारी योजना अलर्ट';root.appendChild(heading);if(!items.length){const empty=document.createElement('p');empty.className='scheme-alert-loading';empty.textContent='सध्या नवीन अलर्ट उपलब्ध नाहीत. नवीन अपडेटसाठी पुन्हा भेट द्या.';root.appendChild(empty);return;}const grid=document.createElement('div');grid.className='scheme-alert-grid';for(const item of items){const card=document.createElement('article');card.className='scheme-alert-card';const title=document.createElement('h4');title.textContent=item.title||'सरकारी योजना अपडेट';card.appendChild(title);for(const [label,value] of [['माहिती',item.description],['फायदा',item.benefit],['पात्रता',item.eligibility],['कागदपत्रे',(item.documents||[]).join(' • ')]] ){if(value){const para=document.createElement('p');para.textContent=label+': '+value;card.appendChild(para);}}if(item.lastDate){const date=document.createElement('p');date.className='scheme-alert-meta';date.textContent='अंतिम तारीख: '+item.lastDate;card.appendChild(date);}if(item.officialUrl&&/^https:\/\//i.test(item.officialUrl)){const link=document.createElement('a');link.href=item.officialUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='अधिकृत सरकारी माहिती ↗';card.appendChild(link);}const btn=document.createElement('button');btn.type='button';btn.textContent='अर्ज नोंदवा';btn.addEventListener('click',()=>{openApplication('scheme');const note=document.getElementById('appExtraNote');if(note)note.value=('योजना: '+(item.title||'')+' | '+(item.description||'')).slice(0,350);});card.appendChild(btn);grid.appendChild(card);}root.appendChild(grid);}catch(e){console.warn('Scheme alerts load failed:',e);root.innerHTML='<h3 class="portal-subtitle">🔔 नवीन सरकारी योजना अलर्ट</h3><p class="scheme-alert-loading">योजना अपडेट सध्या लोड होत नाहीत. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.</p>';}}
 function copyUpiId(){const upi='rajputakash30@ybl',status=document.getElementById('upiCopyStatus');if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(upi).then(()=>{status.textContent='UPI ID कॉपी झाली!'}).catch(()=>{status.textContent='UPI ID: '+upi+' (हाताने कॉपी करा)'});}else{status.textContent='UPI ID: '+upi+' (हाताने कॉपी करा)';}}
 function upiDetailsFor(key){const amount=Number(liveServiceRates[key]??DEFAULT_SERVICE_RATES[key]??100);const pa='rajputakash30@ybl',pn='Master Akash Mohansing Rajput1';document.getElementById('upiIdText').textContent=pa;document.getElementById('upiCopyStatus').textContent='';const uri='upi://pay?pa='+encodeURIComponent(pa)+'&pn='+encodeURIComponent(pn)+'&am='+amount.toFixed(2)+'&cu=INR&tn='+encodeURIComponent('Seva Kendra - '+(applicationCatalog[key]?.title||'Service'));const qr='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(uri);document.getElementById('serviceFee').textContent='₹'+amount.toLocaleString('en-IN');document.getElementById('qrAmountText').textContent='रक्कम: ₹'+amount.toLocaleString('en-IN');document.getElementById('upiQr').src=qr;document.getElementById('upiPayLink').href=uri;return amount;}
 let selectedApplication=null;
-function openApplication(key){const item=applicationCatalog[key];if(!item)return;selectedApplication=item;currentServiceKey=key;document.getElementById('applicationTitle').textContent=item.title+' – अर्ज नोंदवा';document.getElementById('applicationIntro').textContent=item.intro;const ul=document.getElementById('applicationDocs');ul.replaceChildren();item.docs.forEach((d,i)=>{const li=document.createElement('li');const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.className='customer-doc-check';cb.addEventListener('change',updateDocChecklistProgress);const text=document.createElement('span');text.textContent=d;label.append(cb,text);li.append(label);ul.appendChild(li)});updateDocChecklistProgress();document.getElementById('applicationNote').textContent=item.note;upiDetailsFor(key);document.getElementById('schemeAppStatus').textContent='';document.getElementById('schemeApplicationForm').reset();if(window.currentCustomer?.displayName)document.getElementById('appCustomerName').value=window.currentCustomer.displayName;document.getElementById('applicationModal').classList.add('show');document.body.style.overflow='hidden';}
+function openApplication(key){const item=applicationCatalog[key];if(!item)return;selectedApplication=item;currentServiceKey=key;document.getElementById('applicationTitle').textContent=item.title+' – अर्ज नोंदवा';document.getElementById('applicationIntro').textContent=item.intro;const ul=document.getElementById('applicationDocs');ul.replaceChildren();item.docs.forEach((d,i)=>{const li=document.createElement('li');const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.className='customer-doc-check';cb.addEventListener('change',updateDocChecklistProgress);const text=document.createElement('span');text.textContent=d;label.append(cb,text);li.append(label);ul.appendChild(li)});updateDocChecklistProgress();document.getElementById('applicationNote').textContent=item.note;upiDetailsFor(key);document.getElementById('schemeAppStatus').textContent='';document.getElementById('schemeApplicationForm').reset();document.getElementById('applicationModal').classList.add('show');document.body.style.overflow='hidden';}
 function updateDocChecklistProgress(){const all=[...document.querySelectorAll('#applicationDocs input.customer-doc-check')];const done=all.filter(x=>x.checked).length;const out=document.getElementById('docChecklistProgress');if(out)out.textContent=done+' / '+all.length+' कागदपत्रे उपलब्ध';}
 function closeApplication(){document.getElementById('applicationModal').classList.remove('show');document.body.style.overflow='';}
 async function submitSchemeApplication(e){
  e.preventDefault();
- if(!window.currentCustomer){document.getElementById('schemeAppStatus').textContent='अर्ज नोंदवण्यासाठी आधी Customer Login करा.';openCustomerAccount();return;}
  const status=document.getElementById('schemeAppStatus'),btn=document.getElementById('submitSchemeBtn');
  if(!selectedApplication){status.textContent='कृपया योजना निवडा.';return}
  if(!window.db){status.textContent='डेटाबेस जोडलेला नाही. कृपया WhatsApp वर संपर्क करा.';return}
@@ -316,7 +295,7 @@ async function submitSchemeApplication(e){
   const appRef=window.db.collection('applications').doc();
   const trackRef=window.db.collection('publicTracking').doc(trackingCode);
   const batch=window.db.batch();
-  batch.set(appRef,{customerName:name,phone:phone,serviceName:selectedApplication.title,amount:amount,paymentStatus:'Unverified',appointmentDate:new Date().toISOString().slice(0,10),note:note,status:'Pending',trackingCode:trackingCode,customerUid:window.currentCustomer.uid,customerEmail:window.currentCustomer.email||'',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  batch.set(appRef,{customerName:name,phone:phone,serviceName:selectedApplication.title,amount:amount,paymentStatus:'Unverified',appointmentDate:new Date().toISOString().slice(0,10),note:note,status:'Pending',trackingCode:trackingCode,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   batch.set(trackRef,{status:'Pending',serviceName:selectedApplication.title,amount:amount,paymentStatus:'Unverified',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   await batch.commit();
   status.textContent='पेमेंट तपासणीसाठी नोंदले गेले आणि अर्ज यशस्वीरीत्या नोंदवला! तुमची पावती खाली तयार आहे.';
@@ -404,22 +383,9 @@ document.getElementById('trackForm')?.addEventListener('submit',async e=>{
  }catch(err){console.error(err);out.textContent='स्थिती मिळाली नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.'}
 });
 </script>
-<script>
-function openCustomerAccount(){document.getElementById('customerAccountModal').classList.add('show');document.body.style.overflow='hidden';if(window.currentCustomer)loadCustomerApplications();}
-function closeCustomerAccount(){document.getElementById('customerAccountModal').classList.remove('show');document.body.style.overflow='';}
-function customerAuthMessage(msg,isError=false){const el=document.getElementById('customerAuthStatus');if(el){el.textContent=msg;el.style.color=isError?'#b42318':'#087443';}}
-function customerFriendlyError(e){const c=e?.code||'';return ({'auth/email-already-in-use':'हा Email आधीच नोंदणीकृत आहे. Login करा.','auth/invalid-email':'योग्य Email ID भरा.','auth/weak-password':'Password किमान 6 अक्षरांचा ठेवा.','auth/user-not-found':'या Email वर खाते सापडले नाही.','auth/wrong-password':'Password चुकीचा आहे.','auth/invalid-credential':'Email किंवा Password तपासा.','auth/too-many-requests':'खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा.','auth/network-request-failed':'Internet connection तपासा.','permission-denied':'या माहितीला परवानगी नाही. कृपया केंद्राशी संपर्क करा.'})[c]||('प्रक्रिया पूर्ण झाली नाही. '+(e?.message||''));}
-async function customerRegister(){if(!window.auth){customerAuthMessage('Login सेवा सुरू होत आहे. थोड्या वेळाने प्रयत्न करा.',true);return;}const name=document.getElementById('customerRegisterName').value.trim(),email=document.getElementById('customerAuthEmail').value.trim(),password=document.getElementById('customerAuthPassword').value;if(name.length<2){customerAuthMessage('नवीन खाते तयार करण्यासाठी पूर्ण नाव भरा.',true);return;}if(!email||password.length<6){customerAuthMessage('योग्य Email आणि किमान 6 अक्षरांचा Password भरा.',true);return;}try{customerAuthMessage('खाते तयार होत आहे…');const cred=await window.auth.createUserWithEmailAndPassword(email,password);await cred.user.updateProfile({displayName:name});window.currentCustomer=cred.user;customerAuthMessage('खाते तयार झाले! आता तुम्ही अर्ज नोंदवू शकता.');await showCustomerAccount(cred.user);}catch(e){customerAuthMessage(customerFriendlyError(e),true);}}
-async function customerLogin(){if(!window.auth){customerAuthMessage('Login सेवा सुरू होत आहे. थोड्या वेळाने प्रयत्न करा.',true);return;}const email=document.getElementById('customerAuthEmail').value.trim(),password=document.getElementById('customerAuthPassword').value;if(!email||!password){customerAuthMessage('Email ID आणि Password भरा.',true);return;}try{customerAuthMessage('Login होत आहे…');const cred=await window.auth.signInWithEmailAndPassword(email,password);window.currentCustomer=cred.user;customerAuthMessage('Login यशस्वी झाले.');await showCustomerAccount(cred.user);}catch(e){customerAuthMessage(customerFriendlyError(e),true);}}
-async function customerResetPassword(){const email=document.getElementById('customerAuthEmail').value.trim();if(!email){customerAuthMessage('Password reset साठी आधी Email ID भरा.',true);return;}try{await window.auth.sendPasswordResetEmail(email);customerAuthMessage('Password reset link तुमच्या Email वर पाठवली आहे. Inbox / Spam तपासा.');}catch(e){customerAuthMessage(customerFriendlyError(e),true);}}
-async function customerLogout(){try{await window.auth.signOut();window.currentCustomer=null;customerAuthMessage('Logout झाले.');}catch(e){customerAuthMessage(customerFriendlyError(e),true);}}
-async function showCustomerAccount(user){document.getElementById('customerAuthForms').classList.add('customer-account-hidden');document.getElementById('customerSignedInPanel').classList.remove('customer-account-hidden');document.getElementById('customerWelcome').textContent='स्वागत आहे, '+(user.displayName||user.email);await loadCustomerApplications();}
-async function loadCustomerApplications(){const box=document.getElementById('customerApplications'),user=window.currentCustomer;if(!box||!user||!window.db)return;box.textContent='अर्ज लोड होत आहेत…';try{const snap=await window.db.collection('applications').where('customerUid','==',user.uid).get();if(snap.empty){box.textContent='तुमच्या खात्यावर अजून कोणताही अर्ज नोंदलेला नाही.';return;}const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const da=a.createdAt?.toDate?a.createdAt.toDate():new Date(a.createdAt||0),dbb=b.createdAt?.toDate?b.createdAt.toDate():new Date(b.createdAt||0);return dbb-da;});box.replaceChildren();rows.forEach(a=>{const card=document.createElement('div');card.className='customer-app-row';const title=document.createElement('strong');title.textContent=a.serviceName||'सेवा अर्ज';const info=document.createElement('small');info.textContent='Tracking: '+(a.trackingCode||'—')+' | अर्ज स्थिती: '+(a.status||'Pending');const payment=document.createElement('small');payment.textContent='Payment: '+(a.paymentStatus||'Unverified')+' | रक्कम: ₹'+Number(a.amount||0).toLocaleString('en-IN');card.append(title,info,payment);if(a.trackingCode){const track=document.createElement('small');track.textContent='Tracking Number जतन करून ठेवा.';card.append(track);}box.append(card);});}catch(e){box.textContent=customerFriendlyError(e);}}
-</script>
 <!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
 <script>
 const firebaseConfig = {
@@ -437,17 +403,11 @@ if (!firebase.apps.length) {
 }
 
 window.db = firebase.firestore();
-window.auth = firebase.auth();
-window.currentCustomer = null;
-window.auth.onAuthStateChanged(async user=>{
- window.currentCustomer=user||null;
- const forms=document.getElementById('customerAuthForms'),panel=document.getElementById('customerSignedInPanel');
- if(user){forms?.classList.add('customer-account-hidden');panel?.classList.remove('customer-account-hidden');const welcome=document.getElementById('customerWelcome');if(welcome)welcome.textContent='स्वागत आहे, '+(user.displayName||user.email);if(document.getElementById('customerAccountModal')?.classList.contains('show'))await loadCustomerApplications();}
- else{forms?.classList.remove('customer-account-hidden');panel?.classList.add('customer-account-hidden');}
-});
 loadPublicServiceRates();
+loadSchemeAlerts();
 console.log("Firebase Connected Successfully");
 </script>
 
 </body>
 </html>
+
