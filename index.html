@@ -130,7 +130,7 @@
 </section>
 <style>
 .scheme-portal{background:#f7f8ff;padding:68px 0}.portal-subtitle{color:#203d7b;margin:28px 0 15px;font-size:23px}.portal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.portal-card{background:#fff;border:1px solid #e7eafa;border-top:4px solid #7843d1;border-radius:15px;padding:18px;box-shadow:0 5px 18px #243a6509}.portal-card>span{font-size:30px}.portal-card h3{font-size:18px;color:#293f7a;margin:8px 0 4px}.portal-card p{font-size:13px;color:#7e899d;min-height:38px}.portal-card button{border:0;border-radius:9px;background:linear-gradient(100deg,#173d80,#7843d1);color:#fff;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}.portal-notice{background:#fff5e7;border-left:4px solid #f0a13a;padding:13px 16px;border-radius:9px;color:#72542e;line-height:1.6;font-size:14px}.application-modal{position:fixed;inset:0;z-index:1200;background:#08122acc;display:none;align-items:center;justify-content:center;padding:14px}.application-modal.show{display:flex}.application-box{background:#fff;width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:24px;position:relative}.application-box h2{color:#193b78;margin:6px 42px 8px 0}.application-box p{color:#718098;line-height:1.6}.application-box ul{padding-left:22px;line-height:1.8;color:#344767}.application-box input,.application-box textarea{width:100%;padding:12px;border:1px solid #dce2ef;border-radius:9px;font:inherit;margin:6px 0 10px}.application-box label{font-weight:700;color:#344767}.application-box .close-app{position:absolute;right:13px;top:12px;border:0;border-radius:50%;width:36px;height:36px;background:#eeeef8;color:#273e79;font-size:23px;cursor:pointer}.app-step{background:#f5f6ff;border-radius:11px;padding:14px;margin:14px 0}.app-primary{border:0;border-radius:9px;background:#0ba777;color:#fff;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}.app-secondary{display:inline-block;border-radius:9px;background:#eaeefe;color:#263f7a;padding:11px 14px;font-weight:700;margin:5px 5px 5px 0}.upi-id-line{margin:9px 0 4px!important;color:#263f7a!important;font-size:14px!important;word-break:break-all}.upi-id-line strong{color:#0a966b}.upi-copy-btn{border:0;cursor:pointer;font:inherit}.upi-copy-status{font-size:12px!important;color:#0a966b!important;min-height:18px;margin:3px 0!important}.app-status{font-size:14px;margin-top:10px;color:#0b805c}.app-primary:disabled{opacity:.6}@media(max-width:850px){.portal-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.portal-grid{grid-template-columns:1fr}.scheme-portal{padding:50px 0}.application-box{padding:20px 16px}}
-.customer-doc-checklist{list-style:none;padding:0;margin:10px 0}.customer-doc-checklist li{padding:7px 0;border-bottom:1px solid #edf0f5}.customer-doc-checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}.customer-doc-checklist input{width:18px;height:18px;accent-color:#0a966b;margin-top:2px;flex:0 0 auto}
+.application-box [hidden]{display:none!important}.success-banner{background:#e9fff2;border:2px solid #19a463;color:#075b35;border-radius:13px;padding:16px;margin:14px 0;font-weight:700;line-height:1.7}.customer-doc-checklist{list-style:none;padding:0;margin:10px 0}.customer-doc-checklist li{padding:7px 0;border-bottom:1px solid #edf0f5}.customer-doc-checklist label{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}.customer-doc-checklist input{width:18px;height:18px;accent-color:#0a966b;margin-top:2px;flex:0 0 auto}
 </style>
 <div class="application-modal" id="applicationModal" role="dialog" aria-modal="true" aria-labelledby="applicationTitle" onclick="if(event.target===this)closeApplication()">
  <div class="application-box">
@@ -138,9 +138,10 @@
   <small style="color:#874ac8;font-weight:800;letter-spacing:1px">APPLICATION ASSISTANCE</small>
   <h2 id="applicationTitle">अर्ज नोंदवा</h2><p id="applicationIntro"></p>
   <div class="app-step"><b>1. आवश्यक कागदपत्रे – Checklist</b><p style="font-size:12px;color:#68758b;margin:5px 0">तुमच्याकडे उपलब्ध असलेल्या कागदपत्रांना टिक करा. ही फक्त तयारीची यादी आहे; फाइल अपलोड होत नाही.</p><ul id="applicationDocs" class="customer-doc-checklist"></ul><p id="docChecklistProgress" aria-live="polite" style="font-weight:700;color:#087443"></p><p id="applicationNote"></p></div>
-  <div class="app-step payment-step"><b>2. सेवा शुल्क व PhonePe UPI पेमेंट</b><div class="fee-line">तुमच्या सेवेचे केंद्र शुल्क: <strong id="serviceFee">₹0</strong></div><p class="payment-disclaimer">ही रक्कम केंद्राचे सेवा शुल्क आहे. शासकीय पोर्टल / विभागाची स्वतंत्र फी असल्यास ती वेगळी लागू होऊ शकते. पेमेंट करण्यापूर्वी रक्कम तपासा.</p><div class="qr-wrap"><img id="upiQr" alt="या सेवेच्या रकमेचा UPI पेमेंट QR Code"><div><b>PhonePe / कोणत्याही UPI App ने Scan करा</b><p id="qrAmountText">रक्कम: ₹0</p><p class="upi-id-line">UPI ID: <strong id="upiIdText">rajputakash30@ybl</strong></p><button class="app-secondary upi-copy-btn" type="button" onclick="copyUpiId()">📋 UPI ID कॉपी करा</button><p id="upiCopyStatus" class="upi-copy-status" aria-live="polite"></p><a id="upiPayLink" class="app-secondary" href="#" target="_blank" rel="noopener">मोबाईलवर UPI App उघडा</a><p class="payment-disclaimer">पेयी: Akash Mohansing Rajput</p></div></div><p class="payment-disclaimer">पेमेंट झाल्यावर खालील UTR / Transaction Reference भरा. व्यवहार केंद्राकडून तपासल्यानंतरच Payment Verified होईल.</p></div>
-  <form id="schemeApplicationForm" onsubmit="submitSchemeApplication(event)">
-   <b>3. अर्जाची विनंती नोंदवा</b>
+  <div class="app-step"><b>2. कागदपत्रे WhatsApp वर पाठवा</b><p>वरील यादीतील कागदपत्रांचे फोटो/PDF WhatsApp वर केंद्राला पाठवा. फाइल ग्राहकाने स्वतः WhatsApp मध्ये जोडून Send करणे आवश्यक आहे.</p><a id="sendDocsWhatsApp" class="app-secondary" href="#" target="_blank" rel="noopener">📎 WhatsApp वर कागदपत्रे पाठवा</a><button class="app-primary" id="docsSentBtn" type="button" onclick="confirmDocumentsSent()">मी कागदपत्रे WhatsApp वर पाठवली</button><p id="docsSentStatus" class="payment-disclaimer" aria-live="polite">कागदपत्रे पाठवल्यानंतरच पुढील पेमेंट स्टेप उघडा.</p></div>
+  <div class="app-step payment-step" id="paymentStep" hidden><b>3. सेवा शुल्क व PhonePe UPI पेमेंट</b><div class="fee-line">तुमच्या सेवेचे केंद्र शुल्क: <strong id="serviceFee">₹0</strong></div><p class="payment-disclaimer">ही रक्कम केंद्राचे सेवा शुल्क आहे. शासकीय पोर्टल / विभागाची स्वतंत्र फी असल्यास ती वेगळी लागू होऊ शकते. पेमेंट करण्यापूर्वी रक्कम तपासा.</p><div class="qr-wrap"><img id="upiQr" alt="या सेवेच्या रकमेचा UPI पेमेंट QR Code"><div><b>PhonePe / कोणत्याही UPI App ने Scan करा</b><p id="qrAmountText">रक्कम: ₹0</p><p class="upi-id-line">UPI ID: <strong id="upiIdText">rajputakash30@ybl</strong></p><button class="app-secondary upi-copy-btn" type="button" onclick="copyUpiId()">📋 UPI ID कॉपी करा</button><p id="upiCopyStatus" class="upi-copy-status" aria-live="polite"></p><a id="upiPayLink" class="app-secondary" href="#" target="_blank" rel="noopener">मोबाईलवर UPI App उघडा</a><p class="payment-disclaimer">पेयी: Akash Mohansing Rajput</p></div></div><p class="payment-disclaimer">पेमेंट झाल्यावर खालील UTR / Transaction Reference भरा. व्यवहार केंद्राकडून तपासल्यानंतरच Payment Verified होईल.</p></div>
+  <form id="schemeApplicationForm" onsubmit="submitSchemeApplication(event)" hidden>
+   <b>4. अर्जाची विनंती नोंदवा</b>
    <label for="appCustomerName">ग्राहकाचे नाव</label><input id="appCustomerName" required minlength="2" maxlength="80" placeholder="पूर्ण नाव">
    <label for="appCustomerPhone">मोबाईल क्रमांक</label><input id="appCustomerPhone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकी मोबाईल क्रमांक">
    <label for="appUtr">पेमेंट UTR / Transaction Reference</label><input id="appUtr" required maxlength="80" placeholder="पेमेंट केल्यानंतर UTR क्रमांक">
@@ -357,13 +358,15 @@ async function loadPublicServiceRates(){try{const snap=await window.db.collectio
 function copyUpiId(){const upi='rajputakash30@ybl',status=document.getElementById('upiCopyStatus');if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(upi).then(()=>{status.textContent='UPI ID कॉपी झाली!'}).catch(()=>{status.textContent='UPI ID: '+upi+' (हाताने कॉपी करा)'});}else{status.textContent='UPI ID: '+upi+' (हाताने कॉपी करा)';}}
 function upiDetailsFor(key){const amount=Number(liveServiceRates[key]??DEFAULT_SERVICE_RATES[key]??100);const pa='rajputakash30@ybl',pn='Master Akash Mohansing Rajput1';document.getElementById('upiIdText').textContent=pa;document.getElementById('upiCopyStatus').textContent='';const uri='upi://pay?pa='+encodeURIComponent(pa)+'&pn='+encodeURIComponent(pn)+'&am='+amount.toFixed(2)+'&cu=INR&tn='+encodeURIComponent('Seva Kendra - '+(applicationCatalog[key]?.title||'Service'));const qr='https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=12&data='+encodeURIComponent(uri);document.getElementById('serviceFee').textContent='₹'+amount.toLocaleString('en-IN');document.getElementById('qrAmountText').textContent='रक्कम: ₹'+amount.toLocaleString('en-IN');document.getElementById('upiQr').src=qr;document.getElementById('upiPayLink').href=uri;return amount;}
 let selectedApplication=null;
-function openApplication(key){const item=applicationCatalog[key];if(!item)return;if(!window.auth||!window.auth.currentUser){document.getElementById('customerLoginMsg').textContent='सेवा अर्ज करण्यासाठी आधी ग्राहक Login करा. Login झाल्यावर पुन्हा सेवा निवडा.';document.getElementById('customerPortal')?.scrollIntoView({behavior:'smooth'});return;}selectedApplication=item;currentServiceKey=key;document.getElementById('applicationTitle').textContent=item.title+' – अर्ज नोंदवा';document.getElementById('applicationIntro').textContent=item.intro;const ul=document.getElementById('applicationDocs');ul.replaceChildren();item.docs.forEach((d,i)=>{const li=document.createElement('li');const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.className='customer-doc-check';cb.addEventListener('change',updateDocChecklistProgress);const text=document.createElement('span');text.textContent=d;label.append(cb,text);li.append(label);ul.appendChild(li)});updateDocChecklistProgress();document.getElementById('applicationNote').textContent=item.note;upiDetailsFor(key);document.getElementById('schemeAppStatus').textContent='';document.getElementById('schemeApplicationForm').reset();document.getElementById('applicationModal').classList.add('show');document.body.style.overflow='hidden';}
+function openApplication(key){const item=applicationCatalog[key];if(!item)return;if(!window.auth||!window.auth.currentUser){document.getElementById('customerLoginMsg').textContent='सेवा अर्ज करण्यासाठी आधी ग्राहक Login करा. Login झाल्यावर पुन्हा सेवा निवडा.';document.getElementById('customerPortal')?.scrollIntoView({behavior:'smooth'});return;}selectedApplication=item;currentServiceKey=key;document.getElementById('applicationTitle').textContent=item.title+' – अर्ज नोंदवा';document.getElementById('applicationIntro').textContent=item.intro;const ul=document.getElementById('applicationDocs');ul.replaceChildren();item.docs.forEach((d)=>{const li=document.createElement('li');const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.className='customer-doc-check';cb.addEventListener('change',updateDocChecklistProgress);const text=document.createElement('span');text.textContent=d;label.append(cb,text);li.append(label);ul.appendChild(li)});updateDocChecklistProgress();document.getElementById('applicationNote').textContent=item.note;upiDetailsFor(key);document.getElementById('schemeAppStatus').replaceChildren();document.getElementById('schemeApplicationForm').reset();document.getElementById('schemeApplicationForm').hidden=true;document.getElementById('paymentStep').hidden=true;document.getElementById('docsSentStatus').textContent='कागदपत्रे WhatsApp वर पाठवल्यानंतर “मी कागदपत्रे पाठवली” दाबा.';document.getElementById('docsSentBtn').disabled=false;document.getElementById('sendDocsWhatsApp').href='https://wa.me/917387347679?text='+encodeURIComponent('नमस्कार, '+item.title+' साठी आवश्यक कागदपत्रे पाठवत आहे.\nकागदपत्रांची यादी:\n- '+item.docs.join('\n- ')+'\nमी आवश्यक कागदपत्रांचे फोटो/PDF या WhatsApp चॅटमध्ये जोडत आहे. कृपया प्राप्त झाल्याची पुष्टी करा.');document.getElementById('applicationModal').classList.add('show');document.body.style.overflow='hidden';}
+function confirmDocumentsSent(){const checked=[...document.querySelectorAll('#applicationDocs input.customer-doc-check:checked')];if(!checked.length){alert('कृपया उपलब्ध कागदपत्रांची यादी तपासून टिक करा.');return;}document.getElementById('paymentStep').hidden=false;document.getElementById('schemeApplicationForm').hidden=false;document.getElementById('docsSentStatus').textContent='कागदपत्रे पाठवल्याची तुमची पुष्टी नोंदली. आता पेमेंट करा.';document.getElementById('docsSentBtn').disabled=true;document.getElementById('paymentStep').scrollIntoView({behavior:'smooth',block:'start'});}
 function updateDocChecklistProgress(){const all=[...document.querySelectorAll('#applicationDocs input.customer-doc-check')];const done=all.filter(x=>x.checked).length;const out=document.getElementById('docChecklistProgress');if(out)out.textContent=done+' / '+all.length+' कागदपत्रे उपलब्ध';}
 function closeApplication(){document.getElementById('applicationModal').classList.remove('show');document.body.style.overflow='';}
 async function submitSchemeApplication(e){
  e.preventDefault();
  const status=document.getElementById('schemeAppStatus'),btn=document.getElementById('submitSchemeBtn');
  if(!selectedApplication){status.textContent='कृपया योजना निवडा.';return}
+ if(document.getElementById('paymentStep').hidden){status.textContent='आधी कागदपत्रे WhatsApp वर पाठवून पुष्टी करा.';return}
  if(!window.db){status.textContent='डेटाबेस जोडलेला नाही. कृपया WhatsApp वर संपर्क करा.';return}
  if(!window.auth || !window.auth.currentUser){status.textContent='अर्ज नोंदवण्यासाठी आधी ग्राहक Login करा. ग्राहक Login विभाग उघडा.';document.getElementById('applicationModal').classList.remove('show');document.body.style.overflow='';document.getElementById('customerPortal')?.scrollIntoView({behavior:'smooth'});return}
  const name=document.getElementById('appCustomerName').value.trim(),phone=document.getElementById('appCustomerPhone').value.trim(),utr=document.getElementById('appUtr').value.trim(),extra=document.getElementById('appExtraNote').value.trim();
@@ -381,9 +384,9 @@ async function submitSchemeApplication(e){
   batch.set(appRef,{customerName:name,phone:phone,customerUid:window.auth.currentUser.uid,customerEmail:window.auth.currentUser.email||'',serviceName:selectedApplication.title,amount:amount,paymentStatus:'Unverified',appointmentDate:new Date().toISOString().slice(0,10),note:note,status:'Pending',trackingCode:trackingCode,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   batch.set(trackRef,{status:'Pending',serviceName:selectedApplication.title,amount:amount,paymentStatus:'Unverified',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   await batch.commit();
-  status.textContent='पेमेंट तपासणीसाठी नोंदले गेले आणि अर्ज यशस्वीरीत्या नोंदवला! तुमची पावती खाली तयार आहे.';
-  const wa='नमस्कार, माझा अर्ज नोंदवला आहे.\\nTracking Number: '+trackingCode+'\\nसेवा: '+selectedApplication.title+'\\nनाव: '+name+'\\nमोबाईल: '+phone+'\\nUTR: '+utr+'\\nकृपया कागदपत्रे पाठवण्याची पद्धत कळवा.';
-  const link=document.createElement('a');link.className='app-secondary';link.href='https://wa.me/917387347679?text='+encodeURIComponent(wa);link.target='_blank';link.rel='noopener';link.textContent='WhatsApp वर अर्ज व Tracking Number पाठवा';status.appendChild(document.createElement('br'));status.appendChild(link);
+  status.replaceChildren();const success=document.createElement('div');success.className='success-banner';success.textContent='✓ Your documents and payment details have been successfully submitted! तुमचा अर्ज यशस्वीरीत्या नोंदवला आहे. पेमेंटची अंतिम पुष्टी केंद्राकडून UTR तपासल्यानंतर मिळेल.';status.appendChild(success);
+  const trackingUrl=location.origin+location.pathname+'?track='+encodeURIComponent(trackingCode);const wa='नमस्कार, माझा अर्ज यशस्वीरीत्या नोंदवला आहे.\nनाव: '+name+'\nसेवा: '+selectedApplication.title+'\nTracking Number: '+trackingCode+'\nUTR: '+utr+'\nपेमेंट स्थिती: केंद्राकडून तपासणी बाकी\nअर्ज ट्रॅक करा: '+trackingUrl;
+  const link=document.createElement('a');link.className='app-secondary';link.href='https://wa.me/917387347679?text='+encodeURIComponent(wa);link.target='_blank';link.rel='noopener';link.textContent='WhatsApp वर Confirmation व Tracking Link पाठवा';status.appendChild(document.createElement('br'));status.appendChild(link);
   const receiptBtn=document.createElement('button');
   receiptBtn.type='button';receiptBtn.className='app-secondary';
   receiptBtn.style.marginTop='10px';
@@ -391,11 +394,11 @@ async function submitSchemeApplication(e){
   receiptBtn.addEventListener('click',()=>printApplicationReceipt({
    name:name,phone:phone,service:selectedApplication.title,trackingCode:trackingCode,
    utr:utr,amount:amount,date:new Date().toLocaleDateString('mr-IN'),
-   note:extra
+   note:extra,trackingUrl:trackingUrl,documents:'WhatsApp वर ग्राहकाने पाठवल्याची पुष्टी'
   }));
   const receiptPreview=document.createElement('div');receiptPreview.style.cssText='margin-top:14px;padding:14px;border:2px solid #168451;border-radius:12px;background:#f0fff6;color:#173b2b;line-height:1.8';
-  const receiptTitle=document.createElement('h3');receiptTitle.textContent='पेमेंट पावती तयार झाली';receiptTitle.style.margin='0 0 8px';receiptPreview.appendChild(receiptTitle);
-  const receiptInfo=document.createElement('p');receiptInfo.style.margin='0';receiptInfo.textContent='Tracking No: '+trackingCode+' | सेवा: '+selectedApplication.title+' | जमा रक्कम: ₹'+amount.toLocaleString('en-IN')+' | UTR: '+utr+' | स्थिती: तपासणी बाकी';receiptPreview.appendChild(receiptInfo);
+  const receiptTitle=document.createElement('h3');receiptTitle.textContent='✓ अर्ज व पेमेंट तपशील यशस्वीरीत्या सबमिट झाले';receiptTitle.style.margin='0 0 8px';receiptPreview.appendChild(receiptTitle);
+  const receiptInfo=document.createElement('p');receiptInfo.style.margin='0';receiptInfo.textContent='Tracking No: '+trackingCode+' | सेवा: '+selectedApplication.title+' | जमा रक्कम: ₹'+amount.toLocaleString('en-IN')+' | UTR: '+utr+' | पेमेंट: केंद्राकडून तपासणी बाकी';receiptPreview.appendChild(receiptInfo);
   const receiptHint=document.createElement('small');receiptHint.textContent='ही UTR नोंदणीची तात्पुरती पावती आहे. केंद्राकडून व्यवहार तपासल्यानंतरच पेमेंट Verified होईल.';receiptPreview.appendChild(receiptHint);
   status.appendChild(document.createElement('br'));status.appendChild(receiptPreview);status.appendChild(document.createElement('br'));status.appendChild(receiptBtn);
   document.getElementById('schemeApplicationForm').reset();
@@ -412,7 +415,7 @@ function printApplicationReceipt(data){
  }
  receiptWindow.document.write(`<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>अर्जाची पावती - ${safe(data.trackingCode)}</title><style>
  body{font-family:Arial,'Noto Sans Devanagari',sans-serif;color:#17233b;margin:0;padding:28px;background:#f4f6fb}
- .receipt{max-width:680px;margin:auto;background:#fff;border:2px solid #18366e;border-radius:12px;padding:26px}
+ .receipt{max-width:680px;margin:auto;background:#fff;border:3px solid #254a9b;border-radius:18px;padding:26px;box-shadow:0 10px 35px #142b5520}.brandbar{background:linear-gradient(110deg,#173d80,#7843d1,#0ba777);color:#fff;padding:18px;border-radius:12px;margin:-8px -8px 18px;text-align:center}.brandbar h1{color:#fff}.statuspill{display:inline-block;background:#e8fff1;color:#087443;border:1px solid #a5e5bd;border-radius:30px;padding:7px 13px;font-weight:bold}
  h1{font-size:23px;text-align:center;color:#18366e;margin:0 0 6px}
  .sub{text-align:center;margin:0 0 18px;color:#445}
  .tag{background:#eef5ff;border:1px solid #b8cbed;padding:12px;text-align:center;border-radius:8px;font-size:20px;font-weight:bold;letter-spacing:1px}
@@ -422,9 +425,9 @@ function printApplicationReceipt(data){
  .actions{text-align:center;margin:20px}.actions button{padding:10px 22px;border:0;border-radius:7px;background:#18366e;color:#fff;font-size:15px;cursor:pointer}
  @media print{body{background:#fff;padding:0}.receipt{border:1px solid #333;border-radius:0}.actions{display:none}}
  </style></head><body><main class="receipt">
- <h1>आपले सरकार ग्राहक सेवा केंद्र</h1>
+ <div class="brandbar"><h1>आपले सरकार ग्राहक सेवा केंद्र</h1><div>ग्राहक सेवा • विश्वास • पारदर्शकता</div></div>
  <p class="sub">पलासखेडा | ता. सोयगाव | जि. छत्रपती संभाजीनगर<br>संपर्क: 7387347679</p>
- <h2 style="text-align:center;font-size:19px">सेवा शुल्क पेमेंट पावती</h2>
+ <h2 style="text-align:center;font-size:19px">अर्ज नोंदणी व पेमेंट पावती</h2><p style="text-align:center"><span class="statuspill">✓ अर्ज यशस्वीरीत्या सबमिट</span></p>
  <div class="tag">Tracking Number: ${safe(data.trackingCode)}</div>
  <table>
  <tr><td>अर्जाची तारीख</td><td>${safe(data.date)}</td></tr>
@@ -433,13 +436,18 @@ function printApplicationReceipt(data){
  <tr><td>सेवा / योजना</td><td>${safe(data.service)}</td></tr>
  <tr><td>जमा सेवा शुल्क</td><td>₹${safe(Number(data.amount||0).toLocaleString('en-IN'))}</td></tr>
  <tr><td>UTR / Transaction Ref.</td><td>${safe(data.utr)}</td></tr>
- <tr><td>पेमेंट स्थिती</td><td>तपासणी बाकी (Unverified)</td></tr>
+ <tr><td>पेमेंट स्थिती</td><td>केंद्राकडून UTR तपासणी बाकी (Unverified)</td></tr>
+ <tr><td>कागदपत्रांची स्थिती</td><td>ग्राहकाने WhatsApp वर पाठवल्याची पुष्टी</td></tr>
+ <tr><td>संचालक</td><td>आकाश मोहनसिंग राजपूत</td></tr>
+ <tr><td>ईमेल / संपर्क</td><td>akashmr738@gmail.com | 7387347679</td></tr>
+ <tr><td>Tracking Link</td><td><a href="${safe(data.trackingUrl||'#')}">अर्जाची स्थिती तपासा</a></td></tr>
  <tr><td>अतिरिक्त माहिती</td><td>${safe(data.note||'—')}</td></tr>
  <tr><td>अर्जाची स्थिती</td><td>अर्ज प्राप्त (Pending)</td></tr>
  </table>
  <div class="notice"><b>महत्त्वाची सूचना:</b> ही UTR नोंदणीची तात्पुरती पेमेंट पावती आहे. UTR क्रमांक ग्राहकाने दिलेला आहे; प्रत्यक्ष पेमेंट केंद्राकडून तपासल्यानंतरच Verified होईल. ही पावती शासकीय मंजुरी किंवा अधिकृत प्रमाणपत्र नाही. अर्जाची अंतिम मंजुरी संबंधित शासकीय विभागाच्या नियमांनुसार होईल.</div>
- <p class="foot">कृपया Tracking Number जपून ठेवा आणि अर्जाची स्थिती वेबसाइटवर तपासा.</p>
- </main><div class="actions"><button onclick="window.print()">पावती Print / Save as PDF</button></div></body></html>`);
+ <p class="foot">कृपया Tracking Number जपून ठेवा. संचालक: आकाश मोहनसिंग राजपूत<br>आपले सरकार ग्राहक सेवा केंद्र, पलासखेडा | संपर्क: 7387347679</p>
+ </main><div class="actions"><button onclick="window.print()">पावती Print / Save as PDF</button></div>
+</body></html>`);
  receiptWindow.document.close();
 }
 
@@ -560,5 +568,6 @@ loadPublicServiceRates();
 console.log("Firebase Connected Successfully");
 </script>
 
+<script>document.addEventListener('DOMContentLoaded',()=>{const code=new URLSearchParams(location.search).get('track');if(code){const input=document.getElementById('trackingCode');const form=document.getElementById('trackForm');if(input&&form){input.value=code;setTimeout(()=>form.requestSubmit(),0);}}});</script>
 </body>
 </html>
